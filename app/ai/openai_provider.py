@@ -47,8 +47,8 @@ class OpenAICompatProvider(AIProvider):
         if s.openai_json_mode:
             body["response_format"] = {"type": "json_object"}
         t0 = time.time()
-        r = None
-        for attempt, wait in enumerate((5, 15, 0)):  # free tiers rate-limit hard: back off and retry on 429 / 5xx
+        data, text = {}, ""
+        for wait in (5, 15, 0):  # free tiers rate-limit hard and sometimes answer empty: back off and try again
             try:
                 async with httpx.AsyncClient(timeout=s.ai_timeout_seconds) as client:
                     r = await client.post(f"{s.openai_base_url.rstrip('/')}/chat/completions", headers=headers, json=body)
@@ -57,14 +57,20 @@ class OpenAICompatProvider(AIProvider):
             if r.status_code in (429, 502, 503, 504) and wait:
                 await asyncio.sleep(wait)
                 continue
-            break
-        if r.status_code >= 400:
-            raise AIError(f"OpenAI-compatible API {r.status_code}: {r.text[:400]}")
-        data = r.json()
-        try:
-            text = data["choices"][0]["message"]["content"] or ""
-        except (KeyError, IndexError) as e:
-            raise AIError(f"Unexpected response shape: {str(data)[:300]}") from e
+            if r.status_code >= 400:
+                raise AIError(f"OpenAI-compatible API {r.status_code}: {r.text[:400]}")
+            data = r.json()
+            try:
+                text = data["choices"][0]["message"]["content"] or ""
+            except (KeyError, IndexError, TypeError) as e:
+                if wait:
+                    await asyncio.sleep(wait)
+                    continue
+                raise AIError(f"Unexpected response shape: {str(data)[:300]}") from e
+            if text.strip():
+                break
+            if wait:
+                await asyncio.sleep(wait)
         if not text.strip():
             raise AIError(f"The model returned an empty reply ({data.get('model') or req.model}); try a different model.")
         usage = data.get("usage") or {}

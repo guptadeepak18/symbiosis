@@ -83,7 +83,7 @@ def ai_status(session: Session = Depends(get_session)):
 @router.post("/ai-test")
 async def ai_test():
     try:
-        r = await ask(task="test", system="You are a test endpoint.", prompt='Reply with exactly: {"ok": true}', purpose="fast", max_tokens=50)
+        r = await ask(task="test", system="You are a test endpoint.", prompt='Reply with exactly: {"ok": true}', purpose="fast", max_tokens=400)
     except AIError as e:
         return {"ok": False, "error": str(e)}
     return {"ok": True, "provider": r.provider, "model": r.model, "seconds": round(r.seconds, 1), "reply": r.text[:200]}
