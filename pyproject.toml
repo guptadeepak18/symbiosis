@@ -1,0 +1,32 @@
+[project]
+name = "symbiosis"
+version = "0.1.0"
+description = "AI assessment platform for MBA/PGDM students"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "sqlmodel>=0.0.22",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.4",
+  "argon2-cffi>=23.1",
+  "PyJWT>=2.9",
+  "httpx>=0.27",
+  "anthropic>=0.40",
+  "python-multipart>=0.0.9",
+  "email-validator>=2.2",
+  "alembic>=1.13",
+  "pypdf>=5.0",
+  "python-docx>=1.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.setuptools]
+packages = ["app"]

@@ -1,0 +1,25 @@
+[Unit]
+Description=Symbiosis (FastAPI)
+After=network.target
+
+[Service]
+User=symbiosis
+Group=symbiosis
+WorkingDirectory=/opt/symbiosis
+# .env is read by the app itself from the working directory
+# IMPORTANT: keep a single worker. Grading and the test sweeper run inside the process.
+ExecStart=/opt/symbiosis/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=always
+RestartSec=3
+# Let in-flight grading finish on restart
+TimeoutStopSec=30
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/symbiosis /opt/symbiosis
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
