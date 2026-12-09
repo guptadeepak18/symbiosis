@@ -107,8 +107,8 @@ OPENAI_API_KEY=sk-or-v1-...
 ALLOW_LOW_TIER_MODELS=true
 GRADING_CONCURRENCY=1
 OPENAI_REASONING_EFFORT=low
-MODEL_GENERATE=nvidia/nemotron-3-ultra-550b-a55b:free,google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free,openrouter/free
+MODEL_GENERATE=nvidia/nemotron-3-ultra-550b-a55b:free,nvidia/nemotron-3.5-super-vl:free,openrouter/free   # max 3 per list
 MODEL_GRADE=<same list>
 MODEL_FAST=<same list>
 ```
-Free model lists change often; check https://openrouter.ai/models?max_price=0. Free models are rate-limited (about 20 requests a minute and a daily cap, higher if the account has bought credits), are weaker than Claude Sonnet at marking, and may log prompts. Use them for a pilot, not for marks that count. Run **Quality → Grader validation** against faculty-marked answers before trusting AI marks.
+Free model lists change often; check https://openrouter.ai/models?max_price=0. Free models are rate-limited: **50 requests a day** on an OpenRouter account that has never bought credits, 1000 a day once it has bought at least $10. Each verified test uses many AI calls, so set `ENABLE_VERIFICATION=false` and `ENABLE_DUAL_GRADING=false` to stretch a small quota. Free models are weaker than Claude Sonnet at marking and may log prompts. Use them for a pilot, not for marks that count. Run **Quality → Grader validation** against faculty-marked answers before trusting AI marks.

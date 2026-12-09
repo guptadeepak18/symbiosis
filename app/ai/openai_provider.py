@@ -39,7 +39,7 @@ class OpenAICompatProvider(AIProvider):
             "max_tokens": req.max_tokens,
         }
         if len(models) > 1:
-            body["models"] = models
+            body["models"] = models[:3]  # OpenRouter accepts at most 3 fallback models per request
         else:
             body["model"] = models[0] if models else req.model
         if s.openai_reasoning_effort:
