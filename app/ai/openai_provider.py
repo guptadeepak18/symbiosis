@@ -52,8 +52,11 @@ class OpenAICompatProvider(AIProvider):
             try:
                 async with httpx.AsyncClient(timeout=s.ai_timeout_seconds) as client:
                     r = await client.post(f"{s.openai_base_url.rstrip('/')}/chat/completions", headers=headers, json=body)
-            except httpx.HTTPError as e:
-                raise AIError(f"OpenAI-compatible request failed: {e}") from e
+            except httpx.HTTPError as e:  # timeouts / dropped connections: retry, then report the exception type (its message is often empty)
+                if wait:
+                    await asyncio.sleep(wait)
+                    continue
+                raise AIError(f"OpenAI-compatible request failed: {type(e).__name__} {e}") from e
             if r.status_code in (429, 502, 503, 504) and wait:
                 await asyncio.sleep(wait)
                 continue
