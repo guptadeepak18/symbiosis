@@ -1,4 +1,4 @@
-/* Symbiosis — part 5: product UI layer. Theme (light/dark), icons, app shell navigation, public landing + sign-in, role dashboards.
+/* Ariv — part 5: product UI layer. Theme (light/dark), icons, app shell navigation, public landing + sign-in, role dashboards.
    Loaded last: it redefines nav(), viewAuth() and viewDashboard() from app.js and registers the staff overview. */
 "use strict";
 
@@ -37,9 +37,9 @@ function icon(name, extra) {
   t.innerHTML = `<svg class="ic ${extra || ""}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ""}</svg>`;
   return t.content.firstChild;
 }
-const LOGO_MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17c3-9 6-9 9 0s6 9 9 0" fill="none"/></svg>';
+const LOGO_MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25L16 7l9 18M11 19h10" fill="none"/></svg>';
 function logo(href) {
-  const a = h("a", { class: "logo", href: href || "#/" }, h("i"), "Symbiosis");
+  const a = h("a", { class: "logo", href: href || "#/" }, h("i"), "Ariv");
   const t = document.createElement("template"); t.innerHTML = LOGO_MARK; a.firstChild.append(t.content.firstChild);
   return a;
 }
@@ -83,11 +83,11 @@ function nav() {
   const side = $("#side"), top = $("#nav");
   if (!ME) { side.replaceChildren(); top.replaceChildren(); return; }
   const groups = navGroups(), on = activeHref(groups);
-  let crumb = "Symbiosis";
+  let crumb = "Ariv";
   fill(side, logo("#/"), groups.map(g => [g.title ? h("div", { class: "navgrp" }, g.title) : null, g.links.map(([href, label, ic]) => {
     if (href === on) crumb = label;
     return h("a", { class: "navlink" + (href === on ? " on" : ""), href }, icon(ic), h("span", {}, label), href === "#/review" ? h("span", { class: "badge", "data-badge": "review", style: "display:none" }) : null);
-  })]), h("div", { class: "side-foot" }, "Symbiosis · AI assessments"));
+  })]), h("div", { class: "side-foot" }, "Ariv · Know it. Prove it."));
   const initials = ME.name.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
   fill(top, h("button", { class: "iconbtn", id: "menu", "aria-label": "Open menu", onclick: () => document.body.classList.toggle("navopen") }, icon("menu")),
     h("span", { class: "crumb" }, crumb), h("span", { style: "flex:1" }), themeButton(),
@@ -140,8 +140,8 @@ function viewAuth(mode) {
       themeButton(), h("a", { class: "btn", href: "#/register", style: "margin-left:8px", onclick: () => setTimeout(() => jump("auth"), 50) }, "Get started")),
     h("section", { class: "hero" }, h("div", { class: "hero-in" },
       h("div", {}, h("span", { class: "eyebrow" }, icon("spark"), "AI assessment for MBA & PGDM programmes"),
-        h("h1", {}, "Assessments that prove ", h("span", { class: "grad" }, "real understanding"), "."),
-        h("p", { class: "lead" }, "Symbiosis turns your syllabus into rigorous, fairly graded assessments — and every result into a learning loop students actually act on."),
+        h("h1", {}, "Know it. ", h("span", { class: "grad" }, "Prove it.")),
+        h("p", { class: "lead" }, "Ariv turns your syllabus into rigorous, fairly graded assessments — and every result into a learning loop students actually act on."),
         h("ul", { class: "checks" }, ["Answer-then-defend questions that expose borrowed answers", "Two independent AI markers, validated against your own gold-standard marks", "Mastery maps and spaced re-tests instead of one-off scores"].map(t => h("li", {}, icon("check"), t)))),
       card)),
     h("div", { class: "strip" }, [["17", "assessment types"], ["2 + 1", "independent markers + adjudicator"], ["3 · 7 · 21", "day spaced re-tests"], ["100%", "faculty-controlled"]].map(([b, t]) => h("span", {}, h("b", {}, b), t))),
@@ -165,8 +165,8 @@ function viewAuth(mode) {
         role("sliders", "Admins", ["Manage subjects, syllabi and users", "Choose and monitor the AI provider", "Enforce the grader-validation gate", "Run supervised anchor sessions"]))),
     h("div", { class: "cta" }, h("h2", {}, "See the learning loop in action"), h("p", {}, "Create a student account in under a minute, or sign in if you already have one."),
       h("button", { onclick: () => { location.hash = "#/register"; setTimeout(() => jump("auth"), 60); } }, "Create an account")),
-    h("footer", { class: "pub-foot" }, logo("#/login"), h("span", { class: "sp" }), h("span", {}, `© ${new Date().getFullYear()} Symbiosis · AI assessments for management education`)));
-  document.title = isReg ? "Create account — Symbiosis" : "Sign in — Symbiosis";
+    h("footer", { class: "pub-foot" }, logo("#/login"), h("span", { class: "sp" }), h("span", {}, `© ${new Date().getFullYear()} Ariv · Know it. Prove it. AI assessments for management education`)));
+  document.title = isReg ? "Create account — Ariv" : "Sign in — Ariv";
 }
 
 // ---------- shared dashboard pieces ----------

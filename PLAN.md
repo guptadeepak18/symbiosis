@@ -1,4 +1,4 @@
-# Symbiosis — AI Assessment Application: Plan (v2)
+# Ariv — AI Assessment Application: Plan (v2)
 
 Status: **Confirmed by you (provider, audience, roles, stack). Implementation started — see §12 for what is built.**
 

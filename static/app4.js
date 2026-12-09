@@ -1,4 +1,4 @@
-/* Symbiosis — part 4 (Phase C): faculty review queue (oral checks, appeals, anchor gaps), quality (blueprint, course pack, grader validation, item analysis), student appeals. */
+/* Ariv — part 4 (Phase C): faculty review queue (oral checks, appeals, anchor gaps), quality (blueprint, course pack, grader validation, item analysis), student appeals. */
 "use strict";
 
 const BLOOM_LEVELS = ["remember", "understand", "apply", "analyze", "evaluate", "create"];

@@ -5,7 +5,7 @@ from .db import get_session
 from .models import User
 from .security import read_token
 
-COOKIE = "symbiosis_session"
+COOKIE = "ariv_session"
 
 
 def current_user(request: Request, session: Session = Depends(get_session)) -> User:

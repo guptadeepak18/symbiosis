@@ -1,4 +1,4 @@
-/* Symbiosis — part 2: scheduled tests, locked test-taking helpers, defence round, faculty schedules / question bank / groups. */
+/* Ariv — part 2: scheduled tests, locked test-taking helpers, defence round, faculty schedules / question bank / groups. */
 "use strict";
 
 const fdt = iso => (iso ? new Date(iso).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "–");

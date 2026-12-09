@@ -1,4 +1,4 @@
-# Symbiosis — AI assessments for MBA / PGDM students
+# Ariv — AI assessments for MBA / PGDM students
 
 Students pick a subject (syllabus loaded by the admin), an assessment type and a difficulty. The AI writes the assessment from the syllabus,
 grades the answers against a hidden rubric, and gives critical, evidence-quoting feedback. Faculty review and override; admins manage everything.

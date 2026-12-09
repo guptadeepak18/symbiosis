@@ -1,4 +1,4 @@
-/* Symbiosis SPA — dependency-free. All dynamic text is inserted via textContent (no innerHTML), so AI/student text can't inject markup. */
+/* Ariv SPA — dependency-free. All dynamic text is inserted via textContent (no innerHTML), so AI/student text can't inject markup. */
 "use strict";
 
 // ---------- helpers ----------
@@ -82,7 +82,7 @@ const fill = (el, ...nodes) => el.replaceChildren(...nodes.flat(Infinity).filter
 function setView(...nodes) { const a = $("#app"); a.replaceChildren(...nodes.flat(Infinity).filter(n => n != null && n !== false)); window.scrollTo(0, 0); }
 function nav() {
   const n = $("#nav"); n.replaceChildren();
-  n.append(h("a", { class: "brand", href: "#/" }, "Symbiosis"));
+  n.append(h("a", { class: "brand", href: "#/" }, "Ariv"));
   if (!ME) return;
   const links = ME.role === "student" ? [["#/", "Dashboard"], ["#/mastery", "My mastery"], ["#/new", "Practice"]]
     : ME.role === "faculty" ? [["#/tests", "Tests"], ["#/faculty", "Attempts"], ["#/insights", "Class insights"], ["#/bank", "Question bank"], ["#/review", "Review"], ["#/quality", "Quality"], ["#/faculty/subjects", "My subjects"]]

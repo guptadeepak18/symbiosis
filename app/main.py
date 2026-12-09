@@ -65,7 +65,7 @@ async def lifespan(_: FastAPI):
         sweeper.cancel()
 
 
-app = FastAPI(title="Symbiosis", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="Ariv", version="0.1.0", lifespan=lifespan)
 for r in (auth.router, subjects.router, assessments.router, schedules.router, bank.router, blueprint.router, quality.router, review.router, learning.router, faculty.router, exports.router, admin.router):
     app.include_router(r)
 

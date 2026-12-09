@@ -1,4 +1,4 @@
-/* Symbiosis design system — light & dark. Tokens first, then layout, components, pages. */
+/* Ariv design system — light & dark. Tokens first, then layout, components, pages. */
 :root,[data-theme=light]{
   color-scheme:light;
   --bg:#f4f5fa;--surface:#fff;--card:#fff;--card2:#f8f9fd;--ink:#141a2e;--mute:#5b6580;--faint:#8b93a8;--line:#e3e6f0;--line2:#eef0f7;

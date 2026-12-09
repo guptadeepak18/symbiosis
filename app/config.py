@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     secret_key: str = "change-me-in-env"
     cookie_secure: bool = False
     session_hours: int = 12
-    admin_email: str = "admin@symbiosis.local"
+    admin_email: str = "admin@ariv.local"
     admin_password: str = ""
     admin_name: str = "Administrator"
 

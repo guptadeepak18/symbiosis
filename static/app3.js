@@ -1,4 +1,4 @@
-/* Symbiosis — part 3 (Phase B): mastery map & re-tests, predict-your-score, feedback uptake, faculty class insights. */
+/* Ariv — part 3 (Phase B): mastery map & re-tests, predict-your-score, feedback uptake, faculty class insights. */
 "use strict";
 
 const STATUS_TEXT = { not_started: "Not started", weak: "Needs work", developing: "Developing", secure: "Secure", mastered: "Mastered" };

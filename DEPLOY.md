@@ -1,4 +1,4 @@
-# Deploying Symbiosis on a single AWS EC2 instance
+# Deploying Ariv on a single AWS EC2 instance
 
 Everything runs on one Ubuntu server: nginx (web/HTTPS) → uvicorn (the app) → SQLite file. No other AWS service is needed.
 
