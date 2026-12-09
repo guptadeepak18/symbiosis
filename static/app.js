@@ -461,7 +461,7 @@ async function viewAdminSubjects() {
 }
 async function viewAI() {
   const st = await GET("/api/admin/ai-status"); const out = h("div", { class: "muted small" });
-  setView(h("h1", {}, "AI provider"), h("div", { class: "card" }, h("p", {}, h("b", {}, "Active: "), st.provider.provider, st.fallback ? ` (fallback: ${st.fallback})` : ""), h("pre", { class: "ans" }, JSON.stringify(st.provider, null, 2)),
+  setView(h("h1", {}, "AI provider"), st.model_policy.floor_enforced === false ? h("div", { class: "banner warn" }, h("b", {}, "Model quality floor is switched off. "), "The AI models in use may be weaker than Claude Sonnet. Marks and questions can be less accurate, so faculty should review results before relying on them. Run the Grader validation in Quality before trusting AI marks.") : "", h("div", { class: "card" }, h("p", {}, h("b", {}, "Active: "), st.provider.provider, st.fallback ? ` (fallback: ${st.fallback})` : ""), h("pre", { class: "ans" }, JSON.stringify(st.provider, null, 2)),
     h("p", {}, h("b", {}, "Models: "), Object.entries(st.models).map(([k, v]) => `${k}=${v || "(provider default)"}`).join(" · ")),
     h("p", { class: "muted small" }, "Switch provider (cli / anthropic / openai / fake) by editing AI_PROVIDER in .env and restarting the server."),
     h("button", { onclick: async ev => { ev.target.disabled = true; out.textContent = "Calling the model…"; const r = await POST("/api/admin/ai-test"); out.textContent = r.ok ? `OK via ${r.provider} (${r.model}) in ${r.seconds}s` : "FAILED: " + r.error; out.style.color = r.ok ? "var(--ok)" : "var(--bad)"; ev.target.disabled = false; } }, "Test the connection"), out),

@@ -132,3 +132,27 @@ async def test_ask_refuses_a_weak_model_at_call_time(monkeypatch):
     monkeypatch.setattr(s, "model_generate", "haiku")
     with pytest.raises(AIError, match="below the required minimum"):
         await ask(task="generate", system="s", prompt="p", purpose="generate")
+
+
+def test_openrouter_free_models_fallback_list_and_floor_switch(monkeypatch):
+    import asyncio, httpx
+    from app.ai.base import AIRequest
+    from app.ai.openai_provider import OpenAICompatProvider
+    from app.ai.service import model_floor_problem
+    from app.config import get_settings
+
+    sent = {}
+
+    async def fake_post(self, url, headers=None, json=None, **kw):
+        sent.update(json)
+        return httpx.Response(200, json={"model": "google/gemma-4-31b-it:free", "choices": [{"message": {"content": '{"ok": true}'}}], "usage": {}}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", fake_post)
+    req = AIRequest(system="s", prompt="p", model="nvidia/x:free, google/gemma-4-31b-it:free", max_tokens=50, task="t", meta={})
+    res = asyncio.run(OpenAICompatProvider().complete(req))
+    assert sent["models"] == ["nvidia/x:free", "google/gemma-4-31b-it:free"] and "model" not in sent
+    assert res.model == "google/gemma-4-31b-it:free"          # reports the model that actually answered
+
+    assert model_floor_problem("openai", "google/gemma-4-31b-it:free", "grade")  # floor on by default
+    monkeypatch.setattr(get_settings(), "allow_low_tier_models", True)
+    assert model_floor_problem("openai", "google/gemma-4-31b-it:free", "grade") is None

@@ -59,6 +59,8 @@ Dependencies are in `pyproject.toml` (installed in `.venv`): `uv pip install --p
 | `openai` | Any OpenAI-compatible endpoint — set `OPENAI_BASE_URL`, `OPENAI_API_KEY`, `MODEL_GENERATE`, `MODEL_GRADE`, `MODEL_FAST` (OpenAI, Gemini, Mistral, Groq, OpenRouter, Ollama… base URLs are listed in `app/ai/openai_provider.py`). |
 | `fake` | Offline stub for demos and tests (no cost, canned content). |
 
+**OpenRouter free models** (no cost, lower quality, rate-limited): see the block in [DEPLOY.md](DEPLOY.md#using-openrouter-free-models). A model setting can be a comma-separated list (`MODEL_GRADE=a:free,b:free`) and OpenRouter tries them in order. `ALLOW_LOW_TIER_MODELS=true` switches off the Sonnet-class floor, and the admin AI page then shows a warning.
+
 `AI_FALLBACK_PROVIDER` retries a failed call on a second provider. Admin → **AI provider** has a connection test and usage log.
 
 > A personal Claude subscription is meant for your own use. Before real cohorts use this, switch to `anthropic` (or another API provider) and check the vendor's terms.

@@ -50,6 +50,8 @@ def recover_stuck_jobs() -> None:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     logging.basicConfig(level=logging.INFO)
+    if get_settings().allow_low_tier_models:
+        log.warning("ALLOW_LOW_TIER_MODELS is on: the Sonnet-class model floor is NOT enforced.")
     problems = check_model_policy()
     if problems:  # fail fast: never silently run generation/grading on a weaker model
         raise RuntimeError("AI model policy violated:\n - " + "\n - ".join(problems))

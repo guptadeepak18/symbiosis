@@ -75,7 +75,7 @@ def ai_status(session: Session = Depends(get_session)):
     return {
         "provider": p.status(), "fallback": s.ai_fallback_provider or None,
         "models": {k: resolve_model(p, k) for k in ("generate", "grade", "verify", "adjudicate", "fast")},
-        "model_policy": {"minimum": "Claude Sonnet or higher for question generation and grading", "problems": check_model_policy()},
+        "model_policy": {"minimum": "Claude Sonnet or higher for question generation and grading", "problems": check_model_policy(), "floor_enforced": not s.allow_low_tier_models},
         "usage": [{"provider": r[0], "calls": r[1], "input_tokens": r[2] or 0, "output_tokens": r[3] or 0, "notional_cost_usd": round(r[4] or 0, 4)} for r in usage],
     }
 

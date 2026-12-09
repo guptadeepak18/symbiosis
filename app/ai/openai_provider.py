@@ -1,3 +1,4 @@
+import asyncio
 import time
 
 import httpx
@@ -32,19 +33,31 @@ class OpenAICompatProvider(AIProvider):
         headers = {"Content-Type": "application/json"}
         if s.openai_api_key:
             headers["Authorization"] = f"Bearer {s.openai_api_key}"
+        models = [m.strip() for m in req.model.split(",") if m.strip()]  # "a,b,c" = try in this order (OpenRouter fallback routing)
         body = {
-            "model": req.model,
             "messages": [{"role": "system", "content": req.system}, {"role": "user", "content": req.prompt}],
             "max_tokens": req.max_tokens,
         }
+        if len(models) > 1:
+            body["models"] = models
+        else:
+            body["model"] = models[0] if models else req.model
+        if s.openai_reasoning_effort:
+            body["reasoning"] = {"effort": s.openai_reasoning_effort}
         if s.openai_json_mode:
             body["response_format"] = {"type": "json_object"}
         t0 = time.time()
-        try:
-            async with httpx.AsyncClient(timeout=s.ai_timeout_seconds) as client:
-                r = await client.post(f"{s.openai_base_url.rstrip('/')}/chat/completions", headers=headers, json=body)
-        except httpx.HTTPError as e:
-            raise AIError(f"OpenAI-compatible request failed: {e}") from e
+        r = None
+        for attempt, wait in enumerate((5, 15, 0)):  # free tiers rate-limit hard: back off and retry on 429 / 5xx
+            try:
+                async with httpx.AsyncClient(timeout=s.ai_timeout_seconds) as client:
+                    r = await client.post(f"{s.openai_base_url.rstrip('/')}/chat/completions", headers=headers, json=body)
+            except httpx.HTTPError as e:
+                raise AIError(f"OpenAI-compatible request failed: {e}") from e
+            if r.status_code in (429, 502, 503, 504) and wait:
+                await asyncio.sleep(wait)
+                continue
+            break
         if r.status_code >= 400:
             raise AIError(f"OpenAI-compatible API {r.status_code}: {r.text[:400]}")
         data = r.json()
@@ -52,9 +65,11 @@ class OpenAICompatProvider(AIProvider):
             text = data["choices"][0]["message"]["content"] or ""
         except (KeyError, IndexError) as e:
             raise AIError(f"Unexpected response shape: {str(data)[:300]}") from e
+        if not text.strip():
+            raise AIError(f"The model returned an empty reply ({data.get('model') or req.model}); try a different model.")
         usage = data.get("usage") or {}
         return AIResult(
-            text=text, provider=self.name, model=req.model,
+            text=text, provider=self.name, model=data.get("model") or (models[0] if models else req.model),
             input_tokens=usage.get("prompt_tokens", 0), output_tokens=usage.get("completion_tokens", 0),
             seconds=time.time() - t0,
         )

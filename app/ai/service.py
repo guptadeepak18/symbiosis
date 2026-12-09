@@ -54,7 +54,7 @@ FLOOR_PURPOSES = ("generate", "grade", "verify", "adjudicate")
 
 def model_floor_problem(provider_name: str, model: str, purpose: str) -> str | None:
     """Return a message if `model` is below the Sonnet-class floor for this purpose, else None."""
-    if provider_name == "fake" or purpose not in FLOOR_PURPOSES:
+    if provider_name == "fake" or purpose not in FLOOR_PURPOSES or get_settings().allow_low_tier_models:
         return None
     if not model:
         return f"No model configured for '{purpose}' on provider '{provider_name}'. Set MODEL_{purpose.upper()} to a Sonnet-class or higher model."

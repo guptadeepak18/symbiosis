@@ -59,6 +59,8 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     openai_base_url: str = "https://api.openai.com/v1"
     openai_json_mode: bool = False
+    openai_reasoning_effort: str = ""  # OpenRouter: low | medium | high (stops reasoning models using up the whole reply budget thinking)
+    allow_low_tier_models: bool = False  # TRUE = skip the Sonnet-class model floor (e.g. free OpenRouter models). Grading quality is NOT guaranteed.
 
 
 @lru_cache

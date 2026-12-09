@@ -97,3 +97,18 @@ Certificates renew automatically (`systemctl list-timers | grep certbot`).
 - **Restarts interrupt in-flight AI jobs.** The app marks them failed on startup and the user can retry, so deploy outside exam windows.
 - **Cost:** a `t3.small` is roughly US$15–20/month plus storage, plus your Anthropic API usage (the per-day generation cap is `DAILY_GENERATION_CAP` in `.env`).
 - **Security:** keep SSH restricted to your IP in the security group, never commit `.env`, and keep `SECRET_KEY` private (changing it signs everyone out).
+
+## Using OpenRouter free models
+Instead of the Anthropic lines in `.env`:
+```
+AI_PROVIDER=openai
+OPENAI_BASE_URL=https://openrouter.ai/api/v1
+OPENAI_API_KEY=sk-or-v1-...
+ALLOW_LOW_TIER_MODELS=true
+GRADING_CONCURRENCY=1
+OPENAI_REASONING_EFFORT=low
+MODEL_GENERATE=nvidia/nemotron-3-ultra-550b-a55b:free,google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free,openrouter/free
+MODEL_GRADE=<same list>
+MODEL_FAST=<same list>
+```
+Free model lists change often; check https://openrouter.ai/models?max_price=0. Free models are rate-limited (about 20 requests a minute and a daily cap, higher if the account has bought credits), are weaker than Claude Sonnet at marking, and may log prompts. Use them for a pilot, not for marks that count. Run **Quality → Grader validation** against faculty-marked answers before trusting AI marks.
